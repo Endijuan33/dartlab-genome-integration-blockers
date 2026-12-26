@@ -1,0 +1,17 @@
+{
+ "trials": 20000,
+ "categories": {
+  "abstain_post-treatment adjustment_oracle_invalid": 4636,
+  "abstain_unknown_isolated_valid": 6265,
+  "abstain_unknown_isolated_invalid": 2520,
+  "abstain_open backdoor_oracle_invalid": 1237,
+  "abstain_reverse_temporal": 2233,
+  "identified_valid": 3109
+ },
+ "defects": []
+}
+
+# minimal repros
+randomized treatment, no t->y edge in declared DAG (t isolated) -> {'status': 'ABSTAIN', 'reason': 'unknown node'}
+valid adjustment plus one edgeless baseline covariate in adjust set -> {'status': 'ABSTAIN', 'reason': 'unknown node'}
+same without the edgeless covariate -> {'status': 'IDENTIFIED_UNDER_ASSUMPTIONS', 'method': 'backdoor', 'adjust': ['n2']}
