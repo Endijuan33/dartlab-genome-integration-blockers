@@ -1,0 +1,30 @@
+--- a/engines/six-engine-preview/causal.py
++++ b/engines/six-engine-preview/causal.py
+@@ -33,6 +33,7 @@
+     if not {t,y,*z}<=set(p['observed']):return no('latent measurement')
+     if z & ({t,y}|set(p['mediators'])|set(p['colliders'])):return no('invalid adjustment')
+     parents=defaultdict(set)
++    for _n in p['observed']: parents[_n]
+     if len(p['edges'])>128 or len(z)>8:return no('graph budget')
+     for u,v in p['edges']:
+         parents[v].add(u);parents[u]
+@@ -70,7 +71,7 @@
+ 
+ def estimate(p,rows):
+     decision=identify(p)
+-    if decision['status']=='ABSTAIN':return decision
++    if decision['status']=='ABSTAIN':return dict(**decision,estimate=None,ipw=None,n=0)
+     if type(rows) is not list or not 1<=len(rows)<=10000:raise ValueError('sample budget')
+     strata=defaultdict(lambda:[[],[]])
+     for row in rows:
+@@ -82,8 +83,8 @@
+         if any(not (type(v) is str and 0<len(v)<=128 or type(v) is int and abs(v)<=10**12) for v in keys): raise ValueError('Adjustment values must be bounded categorical strings or integers')
+         strata[keys][t].append(y)
+     if any(not a or not b for a,b in strata.values()):
+-        return dict(status='ABSTAIN',reason='empirical positivity violation')
++        return dict(status='ABSTAIN',reason='empirical positivity violation',estimate=None,ipw=None,n=len(rows))
+     ate=sum((len(a)+len(b))*(sum(map(Fraction,b))/len(b)-sum(map(Fraction,a))/len(a)) for a,b in strata.values())/len(rows)
+     ipw=sum(Fraction(y)*(1 if t else -1)*(len(a)+len(b))/len(group)
+             for a,b in strata.values() for t,group in enumerate((a,b)) for y in group)/len(rows)
+-    return dict(**decision,estimate=float(ate),ipw=float(ipw),scope='sample distribution under declared DAG and assumptions only')
++    return dict(**decision,estimate=float(ate),ipw=float(ipw),ipw_is_alias=True,n=len(rows),scope='sample distribution under declared DAG and assumptions only')
