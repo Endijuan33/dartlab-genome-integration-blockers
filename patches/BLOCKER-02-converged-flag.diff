@@ -1,0 +1,16 @@
+--- a/engines/six-engine-preview/push_sum.py
++++ b/engines/six-engine-preview/push_sum.py
+@@ -33,4 +33,4 @@
+             raise ValueError('Consensus weights underflow')
+     ratios=[a/b for a,b in zip(x,w)]
+     return dict(estimates=ratios,initial_mean=mean,max_error=max(abs(x-mean) for x in ratios),
+-                weight_error=abs(fsum(w)-n),mass_error=abs(fsum(x)-mean*n))
++                weight_error=abs(fsum(w)-n),mass_error=abs(fsum(x)-mean*n),converged=max(abs(x-mean) for x in ratios)<=1e-9)
+--- a/engines/six-engine-preview/regret_matching.py
++++ b/engines/six-engine-preview/regret_matching.py
+@@ -44,4 +44,4 @@
+     lower=min(dot(col,p) for col in cols)
+     upper=max(dot(row,q) for row in matrix)
+     return dict(row_policy=p,column_policy=q,lower_value=lower,upper_value=upper,
+-                duality_gap=max(0.,upper-lower),iterations=steps)
++                duality_gap=max(0.,upper-lower),iterations=steps,converged=max(0.,upper-lower)<=1e-6)
