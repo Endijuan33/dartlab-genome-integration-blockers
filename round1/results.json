@@ -1,0 +1,365 @@
+{
+ "4node_all_pairs": {
+  "n": 4,
+  "dags": 543,
+  "checks": 26064,
+  "categories": {
+   "abstain_unknown_node_isolated_valid": 2232,
+   "identified_valid": 5796,
+   "abstain_unknown_node_isolated_invalid": 960,
+   "abstain_reverse_temporal": 7500,
+   "abstain_post_treatment_oracle_invalid": 7944,
+   "abstain_open_backdoor_oracle_invalid": 1632
+  },
+  "examples": {
+   "abstain_unknown_node_isolated_valid": [
+    {
+     "edges": [],
+     "t": 0,
+     "y": 1,
+     "z": [],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": true
+    },
+    {
+     "edges": [],
+     "t": 0,
+     "y": 1,
+     "z": [
+      2
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": true
+    },
+    {
+     "edges": [],
+     "t": 0,
+     "y": 1,
+     "z": [
+      3
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": true
+    },
+    {
+     "edges": [],
+     "t": 0,
+     "y": 1,
+     "z": [
+      2,
+      3
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": true
+    },
+    {
+     "edges": [],
+     "t": 0,
+     "y": 2,
+     "z": [],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": true
+    }
+   ],
+   "abstain_unknown_node_isolated_invalid": [
+    {
+     "edges": [
+      [
+       0,
+       1
+      ]
+     ],
+     "t": 0,
+     "y": 2,
+     "z": [
+      1
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": false
+    },
+    {
+     "edges": [
+      [
+       0,
+       1
+      ]
+     ],
+     "t": 0,
+     "y": 2,
+     "z": [
+      1,
+      3
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": false
+    },
+    {
+     "edges": [
+      [
+       0,
+       1
+      ]
+     ],
+     "t": 0,
+     "y": 3,
+     "z": [
+      1
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": false
+    },
+    {
+     "edges": [
+      [
+       0,
+       1
+      ]
+     ],
+     "t": 0,
+     "y": 3,
+     "z": [
+      1,
+      2
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": false
+    },
+    {
+     "edges": [
+      [
+       0,
+       1
+      ]
+     ],
+     "t": 1,
+     "y": 0,
+     "z": [
+      2
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": false
+    }
+   ]
+  },
+  "example_counts": {
+   "abstain_unknown_node_isolated_valid": 2232,
+   "abstain_unknown_node_isolated_invalid": 960
+  }
+ },
+ "5node_fixed_pair": {
+  "n": 5,
+  "dags": 29281,
+  "checks": 234248,
+  "categories": {
+   "abstain_unknown_node_isolated_valid": 8314,
+   "identified_valid": 38917,
+   "abstain_unknown_node_isolated_invalid": 6008,
+   "abstain_post_treatment_oracle_invalid": 99380,
+   "abstain_reverse_temporal": 64191,
+   "abstain_open_backdoor_oracle_invalid": 17438
+  },
+  "examples": {
+   "abstain_unknown_node_isolated_valid": [
+    {
+     "edges": [],
+     "t": 0,
+     "y": 1,
+     "z": [],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": true
+    },
+    {
+     "edges": [],
+     "t": 0,
+     "y": 1,
+     "z": [
+      2
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": true
+    },
+    {
+     "edges": [],
+     "t": 0,
+     "y": 1,
+     "z": [
+      3
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": true
+    },
+    {
+     "edges": [],
+     "t": 0,
+     "y": 1,
+     "z": [
+      4
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": true
+    },
+    {
+     "edges": [],
+     "t": 0,
+     "y": 1,
+     "z": [
+      2,
+      3
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": true
+    }
+   ],
+   "abstain_unknown_node_isolated_invalid": [
+    {
+     "edges": [
+      [
+       0,
+       2
+      ]
+     ],
+     "t": 0,
+     "y": 1,
+     "z": [
+      2
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": false
+    },
+    {
+     "edges": [
+      [
+       0,
+       2
+      ]
+     ],
+     "t": 0,
+     "y": 1,
+     "z": [
+      2,
+      3
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": false
+    },
+    {
+     "edges": [
+      [
+       0,
+       2
+      ]
+     ],
+     "t": 0,
+     "y": 1,
+     "z": [
+      2,
+      4
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": false
+    },
+    {
+     "edges": [
+      [
+       0,
+       2
+      ]
+     ],
+     "t": 0,
+     "y": 1,
+     "z": [
+      2,
+      3,
+      4
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": false
+    },
+    {
+     "edges": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "t": 0,
+     "y": 1,
+     "z": [
+      2,
+      3
+     ],
+     "result": {
+      "status": "ABSTAIN",
+      "reason": "unknown node"
+     },
+     "oracle_valid": false
+    }
+   ]
+  },
+  "example_counts": {
+   "abstain_unknown_node_isolated_valid": 8314,
+   "abstain_unknown_node_isolated_invalid": 6008
+  }
+ }
+}
